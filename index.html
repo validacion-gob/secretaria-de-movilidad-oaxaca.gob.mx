@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Secretaría de Movilidad de Oaxaca - Permisos Provisionales</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, 'Segoe UI', 'Roboto', 'Open Sans', sans-serif;
+        }
+
+        body {
+            background: #eef2f5;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+        }
+
+        /* Contenedor principal estilo card - tonos grises */
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 1.5rem;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            transition: all 0.2s ease;
+        }
+
+        /* ========== NUEVO MENÚ SUPERIOR (igual a la imagen) ========== */
+        .top-nav {
+            background: #f8f9fa;
+            border-bottom: 1px solid #e0e4e8;
+            padding: 0.6rem 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-links li {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #2c3e50;
+            cursor: pointer;
+            transition: color 0.2s;
+            letter-spacing: 0.3px;
+            white-space: nowrap;
+        }
+
+        .nav-links li:hover {
+            color: #1a5f7a;
+            text-decoration: underline;
+        }
+
+        /* dropdown simple visual */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: white;
+            min-width: 180px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            z-index: 10;
+            top: 100%;
+            left: 0;
+            margin-top: 0.5rem;
+            padding: 0.5rem 0;
+            border: 1px solid #e9ecef;
+        }
+
+        .dropdown-content a {
+            color: #2c3e50;
+            padding: 0.5rem 1rem;
+            text-decoration: none;
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #f1f3f5;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .nav-right-icons {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .search-icon, .menu-icon {
+            font-size: 1rem;
+            cursor: pointer;
+            color: #495057;
+            font-weight: 600;
+        }
+
+        /* responsive menu */
+        @media (max-width: 880px) {
+            .top-nav {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 0.8rem;
+            }
+            .nav-links {
+                justify-content: center;
+                gap: 0.8rem;
+            }
+            .nav-links li {
+                white-space: normal;
+                font-size: 0.75rem;
+            }
+            .dropdown-content {
+                left: auto;
+                right: 0;
+            }
+        }
+
+        @media (max-width: 680px) {
+            .nav-links {
+                gap: 0.6rem;
+                flex-wrap: wrap;
+            }
+            .nav-links li {
+                font-size: 0.7rem;
+            }
+        }
+
+        /* Header con imagen y fondo gris oscuro */
+        .header {
+            background: #2c2e31;
+            background-image: linear-gradient(135deg, #2c2e31 0%, #3a3d42 100%);
+            padding: 1.2rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            border-bottom: 1px solid #4a4e55;
+        }
+
+        .header-logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .header-logo img {
+            height: 65px;
+            width: auto;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+            border-radius: 8px;
+        }
+
+        .header-text {
+            color: white;
+        }
+
+        .header-text h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            margin-bottom: 0.2rem;
+        }
+
+        .header-text .sub {
+            font-size: 0.8rem;
+            opacity: 0.85;
+            font-weight: 400;
+        }
+
+        .badge-permiso {
+            background: #6c757d;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: white;
+            letter-spacing: 0.5px;
+        }
+
+        /* Sección de búsqueda - gris claro */
+        .search-section {
+            padding: 2rem 2rem 1.2rem 2rem;
+            background: #f8f9fa;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            max-width: 580px;
+            margin: 0 auto;
+        }
+
+        label {
+            font-weight: 600;
+            color: #495057;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        label i {
+            font-style: normal;
+            font-weight: 700;
+            background: #e9ecef;
+            width: 26px;
+            height: 26px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 30px;
+            color: #495057;
+        }
+
+        .folio-input {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+        }
+
+        input {
+            flex: 3;
+            padding: 0.85rem 1.2rem;
+            font-size: 1rem;
+            border: 2px solid #dee2e6;
+            border-radius: 60px;
+            background: white;
+            transition: all 0.2s;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            color: #212529;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #6c757d;
+            box-shadow: 0 0 0 3px rgba(108, 117, 125, 0.2);
+        }
+
+        button {
+            background: #4a4e55;
+            border: none;
+            padding: 0.85rem 1.8rem;
+            border-radius: 60px;
+            color: white;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        button:hover {
+            background: #2c2e31;
+            transform: scale(0.97);
+        }
+
+        .message {
+            margin-top: 1rem;
+            text-align: center;
+            font-size: 0.85rem;
+            padding: 0.6rem;
+            border-radius: 50px;
+            background: #f1f3f5;
+            color: #495057;
+        }
+
+        .error-msg {
+            background: #f8d7da;
+            color: #842029;
+            border-left: 4px solid #dc3545;
+        }
+
+        .success-msg {
+            background: #d1e7dd;
+            color: #0a3622;
+            border-left: 4px solid #198754;
+        }
+
+        /* Tarjeta de resultados - tonos grises */
+        .results-card {
+            margin: 1.5rem 2rem 2rem 2rem;
+            background: #ffffff;
+            border-radius: 1.2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            transition: all 0.2s;
+            border: 1px solid #e9ecef;
+        }
+
+        .card-header {
+            background: #f1f3f5;
+            padding: 1rem 1.8rem;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .card-header h2 {
+            font-size: 1.3rem;
+            color: #2c2e31;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1rem;
+            padding: 1.5rem 1.8rem;
+            background: #ffffff;
+        }
+
+        .info-item {
+            background: #fcfcfd;
+            border-radius: 0.8rem;
+            padding: 0.8rem 1rem;
+            border-left: 4px solid #adb5bd;
+            transition: 0.1s;
+        }
+
+        .info-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 700;
+            color: #6c757d;
+            margin-bottom: 0.3rem;
+        }
+
+        .info-value {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #1e2125;
+            word-break: break-word;
+        }
+
+        .badge-folio {
+            background: #e9ecef;
+            border-radius: 30px;
+            padding: 0.25rem 0.8rem;
+            font-family: monospace;
+            font-weight: 700;
+            font-size: 0.8rem;
+            color: #2c2e31;
+        }
+
+        .footer-note {
+            padding: 1rem 2rem 1.5rem;
+            text-align: center;
+            font-size: 0.7rem;
+            color: #6c757d;
+            border-top: 1px solid #e9ecef;
+            background: #fefefe;
+        }
+
+        /* Responsive */
+        @media (max-width: 680px) {
+            body {
+                padding: 0.8rem;
+            }
+            .search-section {
+                padding: 1.5rem;
+            }
+            .results-card {
+                margin: 1rem 1rem 1.5rem;
+            }
+            .info-grid {
+                grid-template-columns: 1fr;
+                padding: 1rem;
+            }
+            button {
+                width: 100%;
+                justify-content: center;
+            }
+            .folio-input {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            input {
+                width: 100%;
+            }
+            .header {
+                flex-direction: column;
+                text-align: center;
+            }
+            .header-logo {
+                justify-content: center;
+            }
+            .header-text h1 {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .info-item {
+                padding: 0.7rem;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- ==================== MENÚ EXACTAMENTE COMO LA IMAGEN ==================== -->
+    <div class="top-nav">
+        <ul class="nav-links">
+            <li>INICIO</li>
+            <li>CITAS</li>
+            <li>EXAMEN LICENCIA</li>
+            <li class="dropdown">
+                ¿QUIÉNES SOMOS? ▼
+                <div class="dropdown-content">
+                    <a href="#">Misión y Visión</a>
+                    <a href="#">Directorio</a>
+                    <a href="#">Marco Legal</a>
+                </div>
+            </li>
+            <li class="dropdown">
+                TRANSPARENCIA ▼
+                <div class="dropdown-content">
+                    <a href="#">Obligaciones</a>
+                    <a href="#">Información Pública</a>
+                    <a href="#">Auditorías</a>
+                </div>
+            </li>
+            <li class="dropdown">
+                DATOS DE INTERÉS ▼
+                <div class="dropdown-content">
+                    <a href="#">Estadísticas Viales</a>
+                    <a href="#">Parques Vehiculares</a>
+                    <a href="#">Seguridad Vial</a>
+                </div>
+            </li>
+            <li class="dropdown">
+                TRÁMITES Y SERVICIOS ▼
+                <div class="dropdown-content">
+                    <a href="#">Licencias</a>
+                    <a href="#">Permisos Provisionales</a>
+                    <a href="#">Refrendos</a>
+                    <a href="#">Placas</a>
+                </div>
+            </li>
+            <li class="dropdown">
+                SALA DE PRENSA ▼
+                <div class="dropdown-content">
+                    <a href="#">Comunicados</a>
+                    <a href="#">Boletines</a>
+                    <a href="#">Videos</a>
+                </div>
+            </li>
+            <li>COVID19 SEMOVI</li>
+            <li>CONTACTO</li>
+            <li>DIRECTORIO DE MUJERES CONDUCTORAS DE TAXI</li>
+            <li>RUTAS</li>
+            <li class="dropdown">
+                TARIFAS ▼
+                <div class="dropdown-content">
+                    <a href="#">Taxi</a>
+                    <a href="#">Transporte Público</a>
+                    <a href="#">Citybus</a>
+                </div>
+            </li>
+            <li>CITYBUS</li>
+            <li>CITYBUS ARMABLE</li>
+            <li>DATOS ABIERTOS</li>
+        </ul>
+        <div class="nav-right-icons">
+            <span class="search-icon">🔍 Buscar...</span>
+            <span class="menu-icon">☰</span>
+        </div>
+    </div>
+
+    <div class="header">
+        <div class="header-logo">
+            <!-- Imagen desde URL (codigo fuente) - Escudo/logo representativo de Oaxaca o institucional -->
+            <img src="https://www.oaxaca.gob.mx/semovi/wp-content/uploads/sites/34/2023/12/movilidad.png" 
+                 alt="Escudo de Oaxaca"
+                 onerror="this.onerror=null; this.src='https://placehold.co/200x80?text=SEMOVI+Oaxaca';">
+            <div class="header-text">
+                <h1>Secretaría de Movilidad de Oaxaca</h1>
+                <div class="sub">Dirección de Control Vehicular · Permisos Provisionales</div>
+            </div>
+        </div>
+        <div class="badge-permiso">📄 Consulta oficial</div>
+    </div>
+
+    <div class="search-section">
+        <div class="form-group">
+            <label>🔢 NÚMERO DE FOLIO (9 dígitos)</label>
+            <div class="folio-input">
+                <input type="text" id="folioInput" placeholder="Ejemplo: 100000001" maxlength="9" inputmode="numeric" autocomplete="off">
+                <button id="searchBtn">🔍 Verificar permiso</button>
+            </div>
+            <div id="messageArea" class="message hidden"></div>
+        </div>
+    </div>
+
+    <!-- Tarjeta de resultados -->
+    <div id="resultCard" class="results-card hidden">
+        <div class="card-header">
+            <h2>📋 Detalle del permiso provisional</h2>
+        </div>
+        <div class="info-grid" id="infoGrid">
+            <!-- Los datos se inyectan dinámicamente -->
+        </div>
+        <div class="footer-note">
+            * Documento con validez oficial en el estado de Oaxaca. Verifique vigencia antes de circular.
+        </div>
+    </div>
+
+    <div class="footer-note" style="border-top: none; background: #f8f9fa;">
+        Sistema de consulta de permisos provisionales | Secretaría de Movilidad
+    </div>
+</div>
+
+<script>
+    // --------------------------------------------------------------
+    // BASE DE DATOS LOCAL (JavaScript) - AGREGUE SUS REGISTROS AQUÍ
+    // Estructura: folio (string de 9 dígitos), fechaExpedicion, vencimiento,
+    // nombre, marca, modelo, año, color, numSerie, numMotor.
+    // Para agregar datos, simplemente añada un nuevo objeto al arreglo 'permisosDB'.
+    // --------------------------------------------------------------
+    const permisosDB = [
+        {
+            folio: "100000001",
+            fechaExpedicion: "10/01/2025",
+            vencimiento: "10/04/2025",
+            nombre: "MARÍA GUADALUPE HERNÁNDEZ LÓPEZ",
+            marca: "NISSAN",
+            modelo: "Versa",
+            año: "2022",
+            color: "GRIS PLATA",
+            numSerie: "3N1CN8EV3ML856214",
+            numMotor: "HR16-789234A"
+        },
+        {
+            folio: "200000002",
+            fechaExpedicion: "15/02/2025",
+            vencimiento: "15/05/2025",
+            nombre: "JOSÉ ANTONIO RAMÍREZ CRUZ",
+            marca: "TOYOTA",
+            modelo: "Hilux",
+            año: "2021",
+            color: "BLANCO PERLA",
+            numSerie: "MR0FZ29G001234567",
+            numMotor: "2GD-6543210"
+        },
+        {
+            folio: "300000003",
+            fechaExpedicion: "20/01/2025",
+            vencimiento: "20/04/2025",
+            nombre: "ANA CRISTINA MARTÍNEZ SANTIAGO",
+            marca: "VOLKSWAGEN",
+            modelo: "Jetta",
+            año: "2023",
+            color: "AZUL OCEANO",
+            numSerie: "3VWCB7BU9MM123456",
+            numMotor: "CJSB-987654"
+        },
+        {
+            folio: "400000004",
+            fechaExpedicion: "01/03/2025",
+            vencimiento: "01/06/2025",
+            nombre: "CARLOS MANUEL GARCÍA VÁSQUEZ",
+            marca: "HONDA",
+            modelo: "CR-V",
+            año: "2020",
+            color: "NEGRO METÁLICO",
+            numSerie: "2HKRW2H99LH567890",
+            numMotor: "L15B7-456123"
+        },
+        {
+            folio: "500000005",
+            fechaExpedicion: "12/12/2024",
+            vencimiento: "12/03/2025",
+            nombre: "ELENA PATRICIA LÓPEZ MORALES",
+            marca: "MAZDA",
+            modelo: "Mazda 3",
+            año: "2024",
+            color: "ROJO SANGRE",
+            numSerie: "JM1BPANL0N1122334",
+            numMotor: "PE-VPR-1122A"
+        },
+        // ========== EJEMPLO ADICIONAL (puede agregar más abajo) ==========
+        {
+            folio: "987654321",
+            fechaExpedicion: "05/03/2025",
+            vencimiento: "05/06/2025",
+            nombre: "RICARDO SÁNCHEZ MARTÍNEZ",
+            marca: "CHEVROLET",
+            modelo: "Cruze",
+            año: "2021",
+            color: "GRIS OSCURO",
+            numSerie: "1G1BE5SM7K7123456",
+            numMotor: "LE2-896321A"
+        },
+         {
+            folio: "012458752",
+            fechaExpedicion: "05/03/2025",
+            vencimiento: "05/06/2025",
+            nombre: "BBC SÁNCHEZ MARTÍNEZ",
+            marca: "CHEVROLET",
+            modelo: "Cruze",
+            año: "2021",
+            color: "GRIS OSCURO",
+            numSerie: "1G1BE5SM7K7123456",
+            numMotor: "LE2-896321A"
+        }
+    ];
+
+    // Función auxiliar para mostrar mensajes temporales (error/info)
+    function showMessage(text, isError = false) {
+        const msgDiv = document.getElementById('messageArea');
+        msgDiv.classList.remove('hidden', 'error-msg', 'success-msg');
+        msgDiv.textContent = text;
+        if (isError) {
+            msgDiv.classList.add('error-msg');
+        } else {
+            msgDiv.classList.add('success-msg');
+        }
+        setTimeout(() => {
+            if (msgDiv.textContent === text) {
+                msgDiv.classList.add('hidden');
+                msgDiv.classList.remove('error-msg', 'success-msg');
+            }
+        }, 4500);
+    }
+
+    function clearMessage() {
+        const msgDiv = document.getElementById('messageArea');
+        msgDiv.classList.add('hidden');
+        msgDiv.classList.remove('error-msg', 'success-msg');
+        msgDiv.textContent = '';
+    }
+
+    function isValidFolio(folio) {
+        const folioStr = String(folio).trim();
+        if (folioStr.length !== 9) return false;
+        return /^\d{9}$/.test(folioStr);
+    }
+
+    function findPermisoByFolio(folioBuscado) {
+        const folioNormalizado = String(folioBuscado).trim();
+        return permisosDB.find(item => String(item.folio).trim() === folioNormalizado);
+    }
+
+    function renderPermisoDetails(permiso) {
+        const resultCard = document.getElementById('resultCard');
+        const infoGrid = document.getElementById('infoGrid');
+        
+        // Campos solicitados: Fecha de expedición, Vencimiento, Nombre, Marca, Modelo, Año, Color, NumSerie, NumMotor.
+        const fields = [
+            { label: "📅 Fecha de Expedición", value: permiso.fechaExpedicion },
+            { label: "⏳ Vencimiento", value: permiso.vencimiento },
+            { label: "👤 Titular / Nombre", value: permiso.nombre },
+            { label: "🏭 Marca", value: permiso.marca },
+            { label: "🚗 Modelo", value: permiso.modelo },
+            { label: "📆 Año", value: permiso.año },
+            { label: "🎨 Color", value: permiso.color },
+            { label: "🔢 Número de Serie (VIN)", value: permiso.numSerie },
+            { label: "⚙️ Número de Motor", value: permiso.numMotor }
+        ];
+
+        infoGrid.innerHTML = '';
+        fields.forEach(field => {
+            const itemDiv = document.createElement('div');
+            itemDiv.className = 'info-item';
+            itemDiv.innerHTML = `
+                <div class="info-label">${field.label}</div>
+                <div class="info-value">${field.value || 'No especificado'}</div>
+            `;
+            infoGrid.appendChild(itemDiv);
+        });
+
+        const cardHeader = resultCard.querySelector('.card-header h2');
+        cardHeader.innerHTML = `📋 Detalle del permiso provisional <span class="badge-folio" style="margin-left: 8px; font-size:0.7rem;">Folio: ${permiso.folio}</span>`;
+        
+        resultCard.classList.remove('hidden');
+        resultCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function hideResultCard() {
+        const resultCard = document.getElementById('resultCard');
+        resultCard.classList.add('hidden');
+        const cardHeader = resultCard.querySelector('.card-header h2');
+        if (cardHeader) {
+            cardHeader.innerHTML = `📋 Detalle del permiso provisional`;
+        }
+    }
+
+    function performSearch() {
+        const folioInput = document.getElementById('folioInput');
+        let rawFolio = folioInput.value.trim();
+        
+        clearMessage();
+        
+        if (!rawFolio) {
+            showMessage("⚠️ Por favor ingrese un número de folio de 9 dígitos.", true);
+            hideResultCard();
+            return;
+        }
+        
+        const cleanedFolio = rawFolio.replace(/\D/g, '');
+        if (cleanedFolio.length !== 9) {
+            showMessage("❌ El folio debe contener exactamente 9 dígitos numéricos (Ejemplo: 123456789).", true);
+            hideResultCard();
+            folioInput.value = cleanedFolio;
+            return;
+        }
+        
+        folioInput.value = cleanedFolio;
+        
+        const permisoEncontrado = findPermisoByFolio(cleanedFolio);
+        
+        if (!permisoEncontrado) {
+            showMessage(`🔍 No se encontró ningún permiso provisional con el folio ${cleanedFolio}. Verifique e intente de nuevo.`, true);
+            hideResultCard();
+            return;
+        }
+        
+        if (!permisoEncontrado.fechaExpedicion || !permisoEncontrado.vencimiento || !permisoEncontrado.nombre ||
+            !permisoEncontrado.marca || !permisoEncontrado.modelo || !permisoEncontrado.año ||
+            !permisoEncontrado.color || !permisoEncontrado.numSerie || !permisoEncontrado.numMotor) {
+            showMessage("⚠️ El registro contiene información incompleta, se muestran los datos disponibles.", false);
+        } else {
+            showMessage(`✅ Permiso encontrado - Folio ${cleanedFolio} vigente`, false);
+        }
+        
+        renderPermisoDetails(permisoEncontrado);
+    }
+
+    // Event listeners
+    const searchBtn = document.getElementById('searchBtn');
+    const folioInputElem = document.getElementById('folioInput');
+    
+    searchBtn.addEventListener('click', performSearch);
+    folioInputElem.addEventListener('keypress', (event) => {
+        if (event.key === 'Enter') {
+            event.preventDefault();
+            performSearch();
+        }
+    });
+    
+    folioInputElem.addEventListener('input', () => {
+        const msgDiv = document.getElementById('messageArea');
+        if (!msgDiv.classList.contains('hidden')) {
+            msgDiv.classList.add('hidden');
+        }
+    });
+    
+    window.addEventListener('DOMContentLoaded', () => {
+        hideResultCard();
+        folioInputElem.placeholder = "Ejemplo: 100000001";
+        console.log("✅ Base de datos de permisos cargada con", permisosDB.length, "registros. Agregue más en el arreglo 'permisosDB'.");
+        console.log("📌 Para añadir permisos desde consola: window.agregarPermiso({...}) o edite el arreglo en el código.");
+    });
+    
+    // Exponer utilidades para agregar datos dinámicamente desde consola (para el administrador)
+    window.permisosDB = permisosDB;
+    window.agregarPermiso = function(nuevoPermiso) {
+        if (!nuevoPermiso || typeof nuevoPermiso !== 'object') {
+            console.error("Debe proporcionar un objeto con los campos obligatorios.");
+            return false;
+        }
+        const requiredFields = ['folio', 'fechaExpedicion', 'vencimiento', 'nombre', 'marca', 'modelo', 'año', 'color', 'numSerie', 'numMotor'];
+        for (let field of requiredFields) {
+            if (!nuevoPermiso[field]) {
+                console.error(`Falta el campo requerido: ${field}`);
+                return false;
+            }
+        }
+        const folioStr = String(nuevoPermiso.folio);
+        if (!/^\d{9}$/.test(folioStr)) {
+            console.error("El folio debe tener exactamente 9 dígitos numéricos.");
+            return false;
+        }
+        // evitar duplicados opcional
+        const existe = permisosDB.some(p => String(p.folio) === folioStr);
+        if (existe) {
+            console.warn(`Ya existe un permiso con folio ${folioStr}, no se agregó duplicado.`);
+            return false;
+        }
+        permisosDB.push(nuevoPermiso);
+        console.log(`✅ Permiso con folio ${folioStr} agregado exitosamente. Total registros: ${permisosDB.length}`);
+        return true;
+    };
+    
+    // Instrucciones amigables en consola para el administrador
+    console.log("📌 EJEMPLO DE AGREGADO RÁPIDO: window.agregarPermiso({folio:'111222333', fechaExpedicion:'01/04/2025', vencimiento:'01/07/2025', nombre:'JUAN PÉREZ', marca:'FORD', modelo:'FOCUS', año:'2019', color:'AZUL', numSerie:'3FA6P0H71KR123456', numMotor:'CBPY-998877'})");
+
+    // Pequeño efecto de búsqueda (placeholder visual)
+    const searchIcon = document.querySelector('.search-icon');
+    if (searchIcon) {
+        searchIcon.addEventListener('click', () => {
+            folioInputElem.focus();
+        });
+    }
+</script>
+</body>
+</html>
